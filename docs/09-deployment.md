@@ -1011,6 +1011,15 @@ Two layers exist:
 | `SERVER_PORT` | Optional | `8080` | Backend HTTP port |
 | `SERVER_FORWARD_HEADERS_STRATEGY` | Optional | `none` | Pinned to `none` in `application.yml`. Spring Boot would otherwise switch Tomcat's `RemoteIpValve` on whenever it detects a cloud platform (Kubernetes included), rewriting the client address from `X-Forwarded-For` before network zones (#1423) can apply their own trusted-proxy list. Changing it lets a client choose its own network zone. With `none`, `X-Forwarded-Proto` / `X-Forwarded-Host` are not applied either, so URLs built from the request — the OAuth2 redirect URI `{baseUrl}/api/v1/auth/oauth2/callback/{registrationId}` — use the scheme and host the backend itself received. |
 
+> **Network zones behind a reverse proxy (#1423).** Zones classify a request by its client
+> address. Behind a reverse proxy or load balancer, list every proxy hop as a *trusted proxy* on
+> `/admin/network-zones` and make the proxy append the client address to `X-Forwarded-For`;
+> otherwise every request carries the proxy's own address and lands in one zone (or none). The
+> page's *Your current connection* panel shows the address a request was classified by, and warns
+> when a forwarded address was ignored because the peer is not trusted. Keep
+> `SERVER_FORWARD_HEADERS_STRATEGY=none` (above). A settings change is cached per organization for
+> up to 30 seconds on other replicas.
+
 #### Database
 
 | Variable | Required | Default | Description |
