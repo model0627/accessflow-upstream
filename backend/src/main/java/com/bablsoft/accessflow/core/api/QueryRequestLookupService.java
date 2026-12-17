@@ -3,6 +3,7 @@ package com.bablsoft.accessflow.core.api;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -84,10 +85,24 @@ public interface QueryRequestLookupService {
      * @param principalIds    the caller's id plus every active delegator's; never empty
      * @param lowerRoleNames  the same set of identities' role names, already lower-cased
      */
+    default PageResponse<PendingReviewView> findPendingForReviewer(UUID organizationId,
+                                                                   UUID reviewerUserId,
+                                                                   List<UUID> principalIds,
+                                                                   List<String> lowerRoleNames,
+                                                                   PageRequest pageRequest) {
+        return findPendingForReviewer(organizationId, reviewerUserId, principalIds, lowerRoleNames, null,
+                pageRequest);
+    }
+
+    /**
+     * As above, keeping only queries against {@code datasourceIds} when it is not {@code null}
+     * (#1423 — network zones narrow the queue in the query, not after paging).
+     */
     PageResponse<PendingReviewView> findPendingForReviewer(UUID organizationId,
                                                            UUID reviewerUserId,
                                                            List<UUID> principalIds,
                                                            List<String> lowerRoleNames,
+                                                           Set<UUID> datasourceIds,
                                                            PageRequest pageRequest);
 
     /**
