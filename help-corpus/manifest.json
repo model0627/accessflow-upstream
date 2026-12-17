@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "corpusVersion": "fcac94b42ab8",
-  "generatedAt": "2026-12-16T13:11:58.569Z",
-  "sourceCommit": "12b6d7742e27bf76f47b5a398ee16f4bb9a5f9c3",
+  "corpusVersion": "c32d7f448d0c",
+  "generatedAt": "2026-12-17T10:14:32.960Z",
+  "sourceCommit": "5036a286d3e3d9f75afccd2524368bd641198a0a",
   "chunkCount": 641,
-  "sha256": "fcac94b42ab806ae5e3829711c5a19993235d7fa9dfb60c7b81a5b58d77804c9",
+  "sha256": "c32d7f448d0c3c79310ac83811a2033fdbcd25ad66674fb057c7a20186f61fec",
   "quickReferenceSha256": "1ece145261722e65af7c009757afee37edfe9c9856232936f6c342d61aacc94f",
   "sources": [
     {
@@ -421,7 +421,7 @@
       "url": "https://github.com/bablsoft/accessflow/blob/main/docs/09-deployment.md",
       "section": "Deployment",
       "chunks": 102,
-      "sha256": "1e233c3594629ea1ffeefc85e1713413d6add91c4e45b100dbca40991c870d8b"
+      "sha256": "5dafe078171d70fceb0b9bcad8b989c277809093d8dc767af366dafd0a974072"
     },
     {
       "path": "frontend/src/components/common/Sidebar.tsx",
@@ -429,7 +429,7 @@
       "url": "https://accessflow.io/docs/",
       "section": "Navigation",
       "chunks": 9,
-      "sha256": "454b92c43ac1c1f4d1ac4645301491f249d5cc9b9a884c2ca6ebcc22e73ab796"
+      "sha256": "3a2b4c9a83d0922237210e018d0cf334f7104cf2e64ca8c97896b9c8a67705b7"
     }
   ]
 }
